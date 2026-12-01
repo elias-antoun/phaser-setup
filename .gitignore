@@ -1,4 +1,14 @@
 __pycache__/
 *.pyc
 *.pkl
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+exports/
+*.log
 .superpowers/
+analytics/
