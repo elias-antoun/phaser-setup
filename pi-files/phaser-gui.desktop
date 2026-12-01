@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Phaser GUI
+Comment=Phaser beamforming GUI (2.0 GHz IF)
+Exec=lxterminal -t "Phaser GUI" -e /home/analog/phaser_tests/start_gui.sh
+Icon=utilities-terminal
+Terminal=false
