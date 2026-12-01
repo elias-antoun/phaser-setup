@@ -4,7 +4,6 @@
   var VISITOR_KEY = 'phaser-visitor';
   var SESSION_KEY = 'phaser-session';
   var OPT_OUT_KEY = 'phaser-notrack';
-  var PROGRESS_KEY = 'phaser-guide-v1';
   var SESSION_IDLE_MS = 30 * 60 * 1000;
   var LOAD_WAIT_MS = 10000;
   var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -171,24 +170,6 @@
   if (!session_id) session_id = newId();
   if (session_id && !write(SESSION_KEY, JSON.stringify({ id: session_id, t: now() }))) session_id = null;
 
-  // How many guide steps this browser has ticked, read from the page's own saved
-  // progress. Zero when nothing is saved yet; null when storage is unavailable.
-  var steps_done = null;
-  if (storage()) {
-    steps_done = 0;
-    try {
-      var progress = JSON.parse(read(PROGRESS_KEY) || 'null');
-      if (progress && typeof progress === 'object') {
-        ['connect', 'hb100', 'shutdown'].forEach(function (phase) {
-          if (Array.isArray(progress[phase])) {
-            progress[phase].forEach(function (ticked) { if (ticked === true) steps_done++; });
-          }
-        });
-      }
-    } catch (_) {}
-    if (steps_done > 99) steps_done = 99;
-  }
-
   // Which link brought the visitor, from ?src=... (for example ?src=moodle).
   var src = null;
   if (params) {
@@ -219,7 +200,7 @@
       referrer: referrer,
       visitor_id: visitor_id,
       session_id: session_id,
-      steps_done: steps_done,
+      steps_done: null, // the guide no longer tracks steps
       src: src,
       load_ms: load_ms,
     };

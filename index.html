@@ -178,12 +178,6 @@
     overflow-x: auto; scrollbar-width: none;
   }
   .subnav-inner::-webkit-scrollbar { display: none; }
-  .brand {
-    flex: none; font: 700 0.9rem/1 var(--sans); color: var(--ink);
-    padding-right: var(--s4); margin-right: var(--s3); border-right: 1px solid var(--line);
-  }
-  .brand-sep { color: var(--faint); font-weight: 400; margin: 0 3px; }
-  @media (max-width: 1000px) { .brand { display: none; } }
   .subnav a {
     flex: none; text-decoration: none; color: var(--muted);
     font-size: 0.92rem; font-weight: 700; padding: 7px var(--s3);
@@ -191,12 +185,6 @@
   }
   .subnav a:hover { color: var(--ink); background: var(--sunken); }
   .subnav a[aria-current="true"] { color: var(--ink); background: var(--sunken); }
-  .tally {
-    margin-left: auto; flex: none; position: sticky; right: 0;
-    padding: 7px 0 7px var(--s4); background: var(--paper);
-    box-shadow: -12px 0 10px -8px var(--paper);
-    font: 500 0.82rem/1 var(--mono); color: var(--faint);
-  }
 
   /* ---------- Layout ---------- */
   main { max-width: 800px; margin: 0 auto; padding: var(--s8) var(--s5) var(--s8); }
@@ -232,13 +220,6 @@
   }
   .flag.show { display: block; }
   .config-actions { margin-top: var(--s5); }
-  .btn-quiet {
-    background: transparent; border: 1px solid var(--line); color: var(--muted);
-    border-radius: var(--r1); padding: 8px var(--s4);
-    font: 700 0.85rem/1 var(--sans); cursor: pointer;
-    transition: color 0.15s, border-color 0.15s, background 0.15s;
-  }
-  .btn-quiet:hover { color: var(--ink); border-color: var(--faint); background: var(--surface); }
 
   /* ---------- Phase headers ---------- */
   .phase-head { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s2); }
@@ -246,14 +227,12 @@
     flex: none; font: 500 0.7rem/1 var(--mono); letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--faint);
   }
-  .phase-meta { display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap; margin: 0 0 var(--s7); }
-  .count { font: 500 0.82rem/1 var(--mono); color: var(--faint); }
 
   /* ---------- Steps ---------- */
   .steps { list-style: none; margin: 0; padding: 0; }
   .step {
     display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: var(--s5);
-    position: relative; padding-bottom: var(--s8);
+    position: relative; padding-bottom: var(--s6);
   }
   .step:last-child { padding-bottom: 0; }
   .step:not(:last-child)::before {
@@ -265,9 +244,6 @@
     font: 500 0.85rem/1 var(--mono); background: var(--sunken); color: var(--faint);
     box-shadow: inset 0 0 0 1px var(--line);
     transition: background 0.25s, color 0.25s, box-shadow 0.25s;
-  }
-  .step.done .led {
-    background: var(--led); color: #FFFFFF; box-shadow: 0 0 0 4px var(--seg-off);
   }
   .step h3 { font-size: 1.16rem; line-height: 1.35; letter-spacing: -0.01em; margin: 3px 0 var(--s3); }
   .step p { margin: 0 0 var(--s3); }
@@ -295,16 +271,6 @@
     font: 400 0.87em/1.4 var(--mono);
   }
   .ui { font-weight: 700; }
-
-  .done-toggle {
-    display: inline-flex; align-items: center; gap: var(--s3);
-    font-weight: 700; font-size: 0.95rem; cursor: pointer; user-select: none;
-    margin-top: var(--s1); padding: var(--s2) 0; color: var(--muted);
-    transition: color 0.15s;
-  }
-  .done-toggle:hover { color: var(--ink); }
-  .step.done .done-toggle { color: var(--ink); }
-  .done-toggle input { width: 19px; height: 19px; margin: 0; accent-color: var(--led); cursor: pointer; }
 
   /* ---------- Screenshots ---------- */
   figure.shot { margin: var(--s3) 0 var(--s1); max-width: 540px; }
@@ -464,7 +430,7 @@
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
   @media print {
-    .subnav, .stepbar, .download, .done-toggle, .copy, .config-actions, .btn-quiet, .skip { display: none !important; }
+    .subnav, .stepbar, .download, .copy, .config-actions, .skip { display: none !important; }
     .hero { background: none; color: #000; }
     .hero::before { display: none; }
     .hero-inner { padding: 0 0 var(--s5); }
@@ -479,6 +445,22 @@
   }
 
   .lab-h { margin-top: var(--s5); }
+  .diagram { margin: var(--s5) 0 0; padding: var(--s5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r3); box-shadow: var(--shadow-sm); }
+  .diagram svg { display: block; width: 100%; height: auto; }
+  .diagram figcaption { margin-top: var(--s3); color: var(--muted); font-size: 0.9rem; text-align: center; }
+  .dg-part rect, .dg-part path { fill: var(--sunken); stroke: var(--ink); stroke-width: 2; }
+  .dg-part path[d^="M690"], .dg-part path[d^="M664"] { fill: none; }
+  .dg-screen { fill: var(--navy); }
+  .dg-sub { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+  .dg-array rect, .dg-patch { fill: var(--led); }
+  .dg-cable { fill: none; stroke: var(--navy); stroke-width: 4; stroke-linecap: round; }
+  .dg-wave { fill: none; stroke: var(--led); stroke-width: 2.5; stroke-linecap: round; }
+  .dg-dim { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .diagram text { font-family: var(--sans); text-anchor: middle; fill: var(--ink); }
+  .dg-label { font-size: 20px; font-weight: 700; }
+  .dg-small { font-size: 15px; }
+  .dg-note { font-size: 15px; fill: var(--muted); }
+  @media (prefers-color-scheme: dark) { .dg-cable { stroke: var(--silk-muted); } }
 </style>
 </head>
 <body>
@@ -496,17 +478,73 @@
 
 <nav class="subnav" aria-label="Sections">
   <div class="subnav-inner">
-    <span class="brand">Phaser <span class="brand-sep">&middot;</span> Elias Antoun</span>
+    <a href="#setup">Setup</a>
     <a href="#connect">Connect</a>
     <a href="#hb100">HB100</a>
     <a href="#labs">Labs</a>
     <a href="#shutdown">Shut down</a>
     <a href="#help">Help</a>
-    <span class="tally" id="tally"></span>
   </div>
 </nav>
 
 <main id="main">
+
+  <!-- ============ SETUP ============ -->
+  <section id="setup" aria-labelledby="setup-h">
+    <h2 id="setup-h">Setup</h2>
+    <p class="sub">What connects to what.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 760 300" role="img" aria-labelledby="dg-t dg-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="dg-t">Phaser lab setup</title>
+        <desc id="dg-d">Your laptop connects to the Raspberry Pi on the Phaser with an Ethernet cable; UltraVNC opens 10.42.0.1. The Phaser takes USB-C power. The HB100, powered by a power bank, sits on its stand about 1.5 metres in front of the antenna array, facing it.</desc>
+        <!-- laptop -->
+        <g class="dg-part">
+          <rect x="40" y="96" width="140" height="88" rx="8"/>
+          <rect x="52" y="108" width="116" height="64" rx="3" class="dg-screen"/>
+          <path d="M24 192 H196 L184 206 H36 Z"/>
+        </g>
+        <text x="110" y="232" class="dg-label">Your laptop</text>
+        <text x="110" y="252" class="dg-note">UltraVNC &#8594; 10.42.0.1</text>
+        <!-- ethernet -->
+        <path d="M196 150 H300" class="dg-cable"/>
+        <text x="248" y="138" class="dg-note">Ethernet</text>
+        <!-- phaser -->
+        <g class="dg-part">
+          <rect x="300" y="70" width="200" height="160" rx="10"/>
+        </g>
+        <rect x="316" y="88" width="104" height="56" rx="5" class="dg-sub"/>
+        <text x="368" y="121" class="dg-small">Raspberry Pi</text>
+        <rect x="316" y="156" width="104" height="56" rx="5" class="dg-sub"/>
+        <text x="368" y="189" class="dg-small">Pluto</text>
+        <g class="dg-array">
+          <rect x="462" y="82" width="22" height="14" rx="2"/><rect x="462" y="100" width="22" height="14" rx="2"/>
+          <rect x="462" y="118" width="22" height="14" rx="2"/><rect x="462" y="136" width="22" height="14" rx="2"/>
+          <rect x="462" y="154" width="22" height="14" rx="2"/><rect x="462" y="172" width="22" height="14" rx="2"/>
+          <rect x="462" y="190" width="22" height="14" rx="2"/><rect x="462" y="208" width="22" height="14" rx="2"/>
+        </g>
+        <text x="400" y="56" class="dg-label">Phaser</text>
+        <text x="473" y="250" class="dg-note">Array</text>
+        <!-- power -->
+        <path d="M400 230 V276" class="dg-cable"/>
+        <text x="400" y="294" class="dg-note">USB-C power</text>
+        <!-- signal -->
+        <path d="M630 132 q-12 18 0 36 M604 118 q-20 32 0 64 M578 104 q-28 46 0 92" class="dg-wave"/>
+        <!-- distance -->
+        <path d="M496 262 H690" class="dg-dim"/>
+        <path d="M496 256 V268 M690 256 V268" class="dg-dim"/>
+        <text x="593" y="284" class="dg-note">about 1.5 m</text>
+        <!-- hb100 on stand -->
+        <g class="dg-part">
+          <rect x="664" y="116" width="52" height="68" rx="5"/>
+          <path d="M690 184 V226 M664 226 H716"/>
+        </g>
+        <rect x="652" y="124" width="10" height="52" rx="2" class="dg-patch"/>
+        <text x="690" y="96" class="dg-label">HB100</text>
+        <text x="690" y="248" class="dg-note">power bank</text>
+      </svg>
+      <figcaption>The HB100 faces the array with its flat antenna side, at the same height.</figcaption>
+    </figure>
+  </section>
 
   <!-- ============ CONNECT ============ -->
   <section id="connect" aria-labelledby="connect-h">
@@ -515,18 +553,13 @@
       <span class="badge">Every session</span>
     </div>
     <p class="sub">Reach the Phaser's desktop from your laptop over one Ethernet cable.</p>
-    <div class="phase-meta">
-      <span class="count" data-count="connect"></span>
-      <button class="btn-quiet" type="button" data-reset="connect">Clear these steps</button>
-    </div>
 
-    <ol class="steps" data-phase="connect">
+    <ol class="steps">
       <li class="step">
         <div class="led" aria-hidden="true">1</div>
         <div>
           <h3>Install UltraVNC Viewer</h3>
           <p>First time only. Download it from <a href="https://uvnc.com/downloads/ultravnc.html">uvnc.com</a> and install the <strong>Viewer</strong>.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
       <li class="step">
@@ -534,7 +567,6 @@
         <div>
           <h3>Power on</h3>
           <p>Plug in the Phaser's USB-C power supply. Wait about 1 minute for the Pi to start.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
       <li class="step">
@@ -542,7 +574,6 @@
         <div>
           <h3>Plug in the cable</h3>
           <p>Connect your laptop to the Pi with the Ethernet cable.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
       <li class="step">
@@ -552,7 +583,6 @@
           <p>Enter this address and click <span class="ui">Connect</span>:</p>
           <div class="path"><code>10.42.0.1</code><button class="copy" type="button" aria-label="Copy address">Copy</button></div>
           <p>Enter the VNC password from your instructor.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
     </ol>
@@ -565,18 +595,13 @@
       <span class="badge">Labs 1&ndash;11</span>
     </div>
     <p class="sub">The 10.5&nbsp;GHz source the array listens to.</p>
-    <div class="phase-meta">
-      <span class="count" data-count="hb100"></span>
-      <button class="btn-quiet" type="button" data-reset="hb100">Clear these steps</button>
-    </div>
 
-    <ol class="steps" data-phase="hb100">
+    <ol class="steps">
       <li class="step">
         <div class="led" aria-hidden="true">1</div>
         <div>
           <h3>Power it</h3>
           <p>Connect the HB100 to the power bank with the cable from the box.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
       <li class="step">
@@ -584,7 +609,6 @@
         <div>
           <h3>Aim it</h3>
           <p>Put it on the stand with the flat antenna side facing the array, at the same height.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
       <li class="step">
@@ -592,7 +616,6 @@
         <div>
           <h3>Place it</h3>
           <p>About 1.5&nbsp;m straight in front of the array.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
     </ol>
@@ -622,18 +645,13 @@
       <h2 id="shutdown-h">Shut down</h2>
       <span class="badge">End of session</span>
     </div>
-    <div class="phase-meta">
-      <span class="count" data-count="shutdown"></span>
-      <button class="btn-quiet" type="button" data-reset="shutdown">Clear these steps</button>
-    </div>
 
-    <ol class="steps" data-phase="shutdown">
+    <ol class="steps">
       <li class="step">
         <div class="led" aria-hidden="true">1</div>
         <div>
           <h3>Close the GUI</h3>
           <p>Click <span class="ui">Close Program</span>.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
       <li class="step">
@@ -641,7 +659,6 @@
         <div>
           <h3>Shut down the Pi</h3>
           <p>Desktop menu &#9656; <span class="ui">Shutdown</span>. Wait for the green light on the Pi to stop.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
       <li class="step">
@@ -649,7 +666,6 @@
         <div>
           <h3>Unplug</h3>
           <p>The power supply, the HB100 and the Ethernet cable.</p>
-          <label class="done-toggle"><input type="checkbox"> Mark as done</label>
         </div>
       </li>
     </ol>
@@ -678,63 +694,13 @@
 
 <footer>
   <p class="foot-by">Written and maintained by <strong>Elias Antoun</strong> &middot; Notre Dame University &ndash; Louaize</p>
-  <p id="visit-notice" hidden>This page logs each visit: your public IP address, network provider and country, your browser and device, an anonymous ID kept in this browser, how many guide steps you have ticked, and how you reached the page. Records are deleted after 30 days. <a href="?notrack">Stop logging this browser</a>.</p>
+  <p id="visit-notice" hidden>This page logs each visit: your public IP address, network provider and country, your browser and device, an anonymous ID kept in this browser, and how you reached the page. Records are deleted after 30 days. <a href="?notrack">Stop logging this browser</a>.</p>
   <p id="visit-off" hidden>Visit logging is off for this browser. <a href="?track">Turn it back on</a>.</p>
 </footer>
 
 <script>
 (function () {
   'use strict';
-
-  var PHASES = ['connect', 'hb100', 'shutdown'];
-  var KEY = 'phaser-guide-v1';
-  var groups = {}, total = 0;
-  PHASES.forEach(function (ph) {
-    groups[ph] = document.querySelectorAll('.steps[data-phase="' + ph + '"] .step');
-    total += groups[ph].length;
-  });
-
-  function blank(ph) { return Array.prototype.map.call(groups[ph], function () { return false; }); }
-  var done = {};
-  PHASES.forEach(function (ph) { done[ph] = blank(ph); });
-
-  try {
-    var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (raw) PHASES.forEach(function (ph) {
-      if (Array.isArray(raw[ph])) done[ph] = blank(ph).map(function (_, i) { return !!raw[ph][i]; });
-    });
-  } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
-
-  var tallyEl = document.getElementById('tally');
-  function render() {
-    var all = 0;
-    PHASES.forEach(function (ph) {
-      var n = 0;
-      Array.prototype.forEach.call(groups[ph], function (el, i) {
-        el.classList.toggle('done', done[ph][i]);
-        el.querySelector('input').checked = done[ph][i];
-        if (done[ph][i]) n++;
-      });
-      all += n;
-      var c = document.querySelector('.count[data-count="' + ph + '"]');
-      if (c) c.textContent = n + ' / ' + groups[ph].length + ' done';
-    });
-    tallyEl.textContent = all + ' / ' + total;
-  }
-
-  PHASES.forEach(function (ph) {
-    Array.prototype.forEach.call(groups[ph], function (el, i) {
-      el.querySelector('input').addEventListener('change', function (e) {
-        done[ph][i] = e.target.checked; render(); save();
-      });
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-reset]'), function (btn) {
-    btn.addEventListener('click', function () {
-      var ph = btn.getAttribute('data-reset'); done[ph] = blank(ph); render(); save();
-    });
-  });
 
   // ---------- copy ----------
   document.addEventListener('click', function (e) {
@@ -789,7 +755,6 @@
     requestAnimationFrame(function () { pending = false; spy(); });
   }, { passive: true });
 
-  render();
   spy();
 })();
 </script>
