@@ -46,3 +46,16 @@ Always use the **Phaser GUI** icon. Starting the GUI from Thonny gives empty plo
 This board's LO cannot reach about 12.6 GHz, so the GUI and calibration run
 with a 2.0 GHz IF instead of ADI's 2.2 GHz (`config_custom.py`). The desktop
 icon (`phaser-gui.desktop`, `start_gui.sh`) applies it.
+
+## The page
+
+`index.html` is the whole guide, with no build step; GitHub Pages serves `main`.
+
+`ui.js` and `ui.css` add the search (Ctrl+K), theme switch, setup diagram dots and the
+Lab 2 demo on top of it: delete their two tags and the guide is plain again. They are
+ported to plain JS from [ui lab](https://github.com/xevrion/ui-lab) by Yash Bavadiya (MIT,
+see `LICENSES/ui-lab-MIT.txt`). The demo uses the lab manual's numbers: 8 elements, 14 mm
+apart, 10.3 GHz. Press `?` on the page for the keyboard shortcuts.
+
+**Tests.** `npm install`, `npx playwright install --with-deps chromium` once (it asks for
+your password), then `npm test`. They are not counted as visits.
