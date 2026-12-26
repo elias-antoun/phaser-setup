@@ -112,7 +112,7 @@ a.du:hover, a.du:focus-visible { background-size: 100% 1.5px; transition-duratio
 .diagram .leader { background: light-dark(var(--navy), var(--silk)); box-shadow: none; } /* this picture is light, not a photo */
 
 /* ---------- Lab 2 demo ---------- */
-.sim { margin: var(--s5) 0 0; padding: var(--s5); border-radius: var(--r2); background: var(--navy-deep); color: var(--silk); }
+.sim { margin: var(--s7) 0 0; padding: var(--s5); border-radius: var(--r2); background: var(--navy-deep); color: var(--silk); }
 .sim-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s4); }
 .sim svg { display: block; width: 100%; max-width: 620px; height: auto; margin: var(--s4) auto 0; overflow: visible; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .sim svg:active { cursor: grabbing; }

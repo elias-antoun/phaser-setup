@@ -63,6 +63,15 @@ test('the beam demo has the beam widths of the lab manual', async ({ page }) => 
   }
 });
 
+test('the demo comes after all the lab instructions, and says so', async ({ page }) => {
+  await expect(page.locator('#labs > :last-child')).toHaveClass('sim');
+  await expect(page.locator('.sim-head b')).toHaveText('After Lab 2: drag the HB100 and compare');
+  // Drawn before anyone touches it: a beam, the HB100 in place, and 8 elements picked.
+  await expect(page.locator('.sim .lobe')).toHaveAttribute('d', /^M320 300 L/);
+  await expect(page.locator('.sim .src')).toHaveAttribute('aria-valuenow', '20');
+  expect(await page.locator('.sim .pill').evaluate((n) => n.offsetWidth)).toBeGreaterThan(40);
+});
+
 test('dragging the HB100 moves the beam, and it springs back from past the end', async ({ page }) => {
   const scene = page.locator('.sim svg');
   await scene.scrollIntoViewIfNeeded();

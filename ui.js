@@ -240,8 +240,9 @@
       });
       const place = () => { const b = $('[aria-pressed="true"]', pick); movePill(pill, b.offsetLeft, pick.clientWidth - b.offsetLeft - b.offsetWidth); };
       [8, 4, 2].forEach((count) => { const b = el('button', { type: 'button', 'aria-pressed': String(count === n) }, `${count} elements`); b.onclick = () => { n = count; $$('button', pick).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); place(); paint(); }; pick.append(b); });
-      const box = el('div', { class: 'sim', role: 'group', 'aria-label': 'Lab 2 demo: signal level against steering angle' }, el('div', { class: 'sim-head' }, el('b', {}, 'Lab 2 here first: drag the HB100'), pick), scene, say, el('p', { class: 'sim-note' }, 'The ideal curve for 14 mm spacing at 10.3 GHz, 10 dB per ring. The real plot is noisier.'));
-      $('#labs .why').after(box); paint(); place(); document.fonts?.ready.then(() => { pill._a = undefined; place(); }); new ResizeObserver(() => { pill._a = undefined; place(); }).observe(pick);
+      const box = el('div', { class: 'sim', role: 'group', 'aria-label': 'Lab 2 demo: signal level against steering angle' }, el('div', { class: 'sim-head' }, el('b', {}, 'After Lab 2: drag the HB100 and compare'), pick), scene, say, el('p', { class: 'sim-note' }, 'The ideal curve for 14 mm spacing at 10.3 GHz, 10 dB per ring. The real plot is noisier.'));
+      // Last in the section, so the lab is done on the real board first.
+      $('#labs').append(box); paint(); place(); document.fonts?.ready.then(() => { pill._a = undefined; place(); }); new ResizeObserver(() => { pill._a = undefined; place(); }).observe(pick);
     },
 
     backToTop() {
@@ -281,7 +282,7 @@
       const base = () => [
         ...$$('main > section').flatMap((s) => [...$$('.step', s).map((n) => ({ g: $('h2', s).textContent, t: $('h3', n).textContent, run: jump(n) })), ...$$('h3.lab-h', s).map((h) => ({ g: 'Labs', t: h.textContent, run: jump(h) }))]),
         ...Object.entries(PARTS).map(([k, p]) => ({ g: 'In the setup', t: p.name, deep: true, run: () => ui.showPart(k) })),
-        { g: 'Labs', t: 'Try Lab 2 here: move the HB100', run: jump($('.sim')) },
+        { g: 'Labs', t: 'Lab 2 demo: move the HB100', run: jump($('.sim')) },
         ...$$('#help details').map((d) => ({ g: 'Help', t: $('summary', d).textContent, run: () => { d.open = true; goTo(d); } })),
         ...$$('.path code').map((c) => ({ g: 'Copy', t: c.textContent, note: 'copy', run: () => copyText(c.textContent) })),
         { g: 'Actions', t: 'Switch between light and dark', run: ui.toggleTheme }, { g: 'Actions', t: 'Copy the link to this guide', run: ui.copyLink },
